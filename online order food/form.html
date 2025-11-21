@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Signup - Food Time</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #ff7a59, #ff416c);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .container {
+      background: #ffffff;
+      width: 380px;
+      max-width: 100%;
+      padding: 28px 26px 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      transition: 0.4s;
+    }
+
+    .container:hover {
+      transform: translateY(-4px);
+    }
+
+    h2 {
+      color: #ff4b2b;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #777;
+      margin-bottom: 14px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.25s;
+    }
+
+    input:focus {
+      border-color: #ff4b2b;
+      box-shadow: 0 0 0 2px rgba(255, 75, 43, 0.22);
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff4b2b, #ff7b3a);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 6px;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(255, 75, 43, 0.4);
+    }
+
+    p {
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    p a {
+      color: #ff4b2b;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    p a:hover {
+      text-decoration: underline;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.78rem;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="form-box">
+    <h2 id="form-title">Login</h2>
+    <p class="subtitle">Welcome back to Food Time! Please login to continue.</p>
+
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Enter your email" required />
+      <input type="password" id="loginPassword" placeholder="Enter your password" required />
+      <button type="submit">Login</button>
+      <p>Don't have an account? <a id="showSignup">Sign up</a></p>
+      <p class="error" id="loginError"></p>
+    </form>
+
+    <form id="signupForm" style="display: none;">
+      <input type="text" id="signupName" placeholder="Enter your name" required />
+      <input type="email" id="signupEmail" placeholder="Enter your email" required />
+      <input type="password" id="signupPassword" placeholder="Create a password" required />
+      <button type="submit">Sign Up</button>
+      <p>Already have an account? <a id="showLogin">Login</a></p>
+      <p class="error" id="signupError"></p>
+    </form>
+  </div>
+
+  <script>
+    const showSignup = document.getElementById("showSignup");
+    const showLogin = document.getElementById("showLogin");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const formTitle = document.getElementById("form-title");
+
+    showSignup.addEventListener("click", () => {
+      loginForm.style.display = "none";
+      signupForm.style.display = "flex";
+      formTitle.textContent = "Sign Up";
+    });
+
+    showLogin.addEventListener("click", () => {
+      signupForm.style.display = "none";
+      loginForm.style.display = "flex";
+      formTitle.textContent = "Login";
+    });
+
+    // Signup validation
+    signupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value.trim();
+      const signupError = document.getElementById("signupError");
+
+      if (!email.includes("@") || password.length < 6) {
+        signupError.textContent =
+          "Invalid email or password must be at least 6 characters.";
+      } else {
+        signupError.textContent = "";
+        alert("🎉 Signup successful! Please login now.");
+        signupForm.reset();
+        signupForm.style.display = "none";
+        loginForm.style.display = "flex";
+        formTitle.textContent = "Login";
+      }
+    });
+
+    // Login validation
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      const loginError = document.getElementById("loginError");
+
+      if (email === "" || password === "") {
+        loginError.textContent = "Please enter email and password.";
+      } else {
+        loginError.textContent = "";
+        alert("✅ Login successful! Redirecting to homepage...");
+        window.location.href = "first.html";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Time - Online Food Delivery</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #ff4b2b;
+      --primary-dark: #d43a1f;
+      --accent: #ffcc00;
+      --bg: #fff9f3;
+      --text: #212121;
+      --muted: #666;
+      --card-bg: #ffffff;
+      --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.08);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #ffe7d9, #fffdf7 50%, #ffe4f2);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== HEADER / NAVBAR ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+    }
+
+    .logo span {
+      color: #1e381e;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    nav ul li a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+      transition: 0.25s;
+    }
+
+    nav ul li a:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff4ec;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: 0.25s;
+      font-size: 1.2rem;
+    }
+
+    .nav-icon-btn:hover {
+      transform: translateY(-2px);
+      background: #ffe2cf;
+    }
+
+    .login-link {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #ffd4bd;
+      background: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.25s;
+    }
+
+    .login-link:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      max-width: 1100px;
+      margin: 20px auto 0;
+      padding: 20px 16px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-text {
+      padding-right: 10px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .hero-tag span {
+      font-size: 1rem;
+    }
+
+    .hero h2 {
+      font-size: 2.4rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, var(--primary), #ff7b3a);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 25px rgba(255, 75, 43, 0.35);
+      transition: 0.25s;
+      font-size: 0.98rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn-ghost {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px dashed var(--primary);
+      background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.25s;
+    }
+
+    .btn-ghost:hover {
+      background: #ffe5de;
+    }
+
+    .hero-mini {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-mini span {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 220px;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.18);
+      background: url("logo.jpg") center/cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.45), transparent 60%);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 16px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-badge strong {
+      color: var(--primary-dark);
+    }
+
+    .hero-badge span {
+      color: var(--muted);
+    }
+
+    .hero-rating {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ===== MAIN CONTENT WRAPPER ===== */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px 60px;
+    }
+
+    /* ===== SEARCH BAR ===== */
+    .search-bar {
+      margin: 10px 0 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 11px 90px 11px 16px;
+      border: 2px solid #ffd2ba;
+      border-radius: var(--radius-pill);
+      outline: none;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.9);
+      transition: 0.25s;
+    }
+
+    .search input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 119, 60, 0.22);
+      background: #fff;
+    }
+
+    .search-btn {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 8px 14px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .search-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ===== MENU SECTION ===== */
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .menu {
+      margin-top: 10px;
+    }
+
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 122, 82, 0.07), transparent 65%);
+      opacity: 0;
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+    }
+
+    .price {
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    .card button {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: #ff6b4a;
+      color: #fff;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.25s;
+      font-weight: 500;
+    }
+
+    .card button:hover {
+      background: #d74424;
+      transform: translateY(-1px);
+    }
+
+    .tag-pill {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff5d9;
+      color: #b57600;
+      font-weight: 500;
+    }
+
+    /* ===== ORDER BUTTON (BOTTOM OF PAGE) ===== */
+    .order-bar {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    .order-bar button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===== FLOATING CART ===== */
+    #floating-cart {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+      z-index: 900;
+      font-size: 1.6rem;
+      transition: 0.25s;
+    }
+
+    #floating-cart:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: var(--primary-dark);
+    }
+
+    #cart-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 2px #fff;
+    }
+
+    /* ===== NOTIFICATION PANEL ===== */
+    #notification-box {
+      position: fixed;
+      top: 90px;
+      right: -280px;
+      width: 250px;
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      transition: 0.4s ease;
+      z-index: 800;
+    }
+
+    #notification-box.show {
+      right: 20px;
+    }
+
+    #notification-box h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    #notification-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #notification-box li {
+      padding: 8px 10px;
+      background: #f8f8f8;
+      margin-bottom: 6px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      animation: slideFade 0.5s ease;
+    }
+
+    @keyframes slideFade {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-bottom: 14px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text {
+        order: 2;
+      }
+
+      .hero-visual {
+        order: 1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav ul {
+        position: absolute;
+        top: 60px;
+        right: 10px;
+        background: rgba(255, 255, 255, 0.98);
+        padding: 12px 18px;
+        border-radius: 16px;
+        flex-direction: column;
+        box-shadow: var(--shadow-soft);
+        display: none;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+    /* extra */
+
+    /* Base button style (Bootstrap jaisa) */
+.add-to-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.4rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  background-color: #ff6b4a;
+  color: #fff;
+  border-radius: 0.4rem;
+  border: 1px solid #ff6b4a;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+              box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #e75f41;
+  border-color: #e75f41;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transform: translateY(-1px);
+}
+
+.add-to-cart-btn:active {
+  background-color: #cf5439;
+  border-color: #cf5439;
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        F<span>oo</span>d Time
+      </div>
+
+      <nav>
+        <ion-icon class="menu-toggle" name="menu-outline"></ion-icon>
+        <ul id="navLinks">
+          <li><a href="#">Home</a></li>
+          <li><a href="resturant.html">Restaurants</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="bill.html">Bills</a></li>
+          <li><a href="#" id="notify-btn">Notifications</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="form.html" class="login-link">Login / Signup</a>
+        <button class="nav-icon-btn" title="Cart">
+          <ion-icon name="cart-outline"></ion-icon>
+        </button>
+        <button class="nav-icon-btn" title="Profile">
+          <ion-icon name="person-outline"></ion-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-tag">
+        <span>🛵</span> Superfast delivery in Patna
+      </div>
+      <h2>Delicious <span>Food</span> delivered to your door.</h2>
+      <p>Order from top restaurants in Patna and enjoy hot, fresh meals delivered in just a few taps.</p>
+
+      <div class="hero-actions">
+        <button class="btn-primary" id="heroOrderBtn">
+          Order Now <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+        <button class="btn-ghost" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+          Browse Menu
+          <ion-icon name="restaurant-outline"></ion-icon>
+        </button>
+      </div>
+
+      <p class="hero-mini">
+        ⭐ Rated <span>4.8/5</span> by 10,000+ happy customers in Patna.
+      </p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-overlay"></div>
+      <div class="hero-badge">
+        <strong>Free Delivery</strong>
+        <span>On orders above ₹199</span>
+      </div>
+      <div class="hero-rating">
+        <ion-icon name="star"></ion-icon> 4.8
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- SEARCH BAR -->
+    <div class="search-bar">
+      <div class="search">
+        <input type="text" placeholder="Search for pizza, burger, litti chokha..." />
+        <button class="search-btn">Search</button>
+      </div>
+    </div>
+
+    <!-- MENU SECTION -->
+    <section class="menu" id="menu">
+      <h2 class="section-title">Our Menu</h2>
+      <p class="section-subtitle">Popular dishes people love to order again and again.</p>
+
+      <div class="menu-items">
+        <div class="card">
+          <img src="pizza.jpg" alt="Pizza" />
+          <h3>Margherita Pizza</h3>
+          <p class="price">₹250</p>
+          <p>Cheesy delight with fresh toppings and classic tomato sauce.</p>
+          <div class="card-footer">
+            <span class="tag-pill">Cheesy • Bestseller</span>
+            <!-- <a href="cart.html"><button class="add-to-cart-btn">Add to Cart</button></a> -->
+            <a href="cart.html" class="add-to-cart-btn">Add to Cart</a>
+             <!-- <a href="cart.html" class="btn btn-primary">Add to Cart</a> -->
+              <!-- <a href="cart.html" class="btn btn-primary">Add to Cart</a> -->
+
+
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="burger.jpg" alt="Burger" />
+          <h3>Chicken Burger</h3>
+          <p class="price">₹100</p>
+          <p>Juicy grilled patty loaded with veggies and special sauce.</p>
+          <div class="card-footer">
+            <span class="tag-pill">With Fries</span>
+            <button class="add-to-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="pasta.jpg" alt="Pasta" />
+          <h3>White Sauce Pasta</h3>
+          <p class="price">₹50</p>
+          <p>Italian pasta cooked in rich creamy white sauce.</p>
+          <div class="card-footer">
+            <span class="tag-pill">Creamy</span>
+            <button class="add-to-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="Litti-Chokha.webp" alt="Litti Chokha" />
+          <h3>Litti Chokha</h3>
+          <p class="price">₹150</p>
+          <p>Authentic Bihari delicacy with smoky, spicy flavor.</p>
+          <div class="card-footer">
+            <span class="tag-pill">Bihari Special</span>
+            <button class="add-to-cart-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER BUTTON -->
+    <div class="order-bar">
+      <button class="btn-primary" onclick="placeOrder()">
+        Proceed to Order
+        <ion-icon name="bag-check-outline"></ion-icon>
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Food Time • Made with ❤️ in Patna
+  </footer>
+
+  <!-- Floating Cart Icon -->
+  <div id="floating-cart" title="View Cart & Order">
+    <ion-icon name="cart-outline"></ion-icon>
+    <span id="cart-count">0</span>
+  </div>
+
+  <!-- Notification Box -->
+  <div id="notification-box">
+    <h3>Notifications</h3>
+    <ul>
+      <li>🍕 Your pizza order is being prepared.</li>
+      <li>🛵 Delivery partner is arriving soon.</li>
+      <li>🎉 New offer — 20% OFF on first order!</li>
+    </ul>
+  </div>
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <!-- MAIN JS -->
+  <script>
+    // ===== NAV TOGGLE FOR MOBILE =====
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuToggle) {
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+    }
+
+    // ===== NOTIFICATION PANEL =====
+    const notifyBtn = document.getElementById("notify-btn");
+    const notifyBox = document.getElementById("notification-box");
+
+    if (notifyBtn && notifyBox) {
+      notifyBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        notifyBox.classList.toggle("show");
+        setTimeout(() => notifyBox.classList.remove("show"), 4000);
+      });
+    }
+
+    // ===== CART HANDLING (LOCALSTORAGE) =====
+        // ===== CART HANDLING (LOCALSTORAGE) =====
+    function safeParseCart() {
+      try {
+        const data = JSON.parse(localStorage.getItem("cart"));
+        if (!Array.isArray(data)) return [];
+        return data.map((item) => ({
+          name: item.name,
+          price: Number(item.price) || 0,
+          quantity: item.quantity ? Number(item.quantity) || 1 : 1,
+        }));
+      } catch (e) {
+        console.error("Error parsing cart from localStorage:", e);
+        return [];
+      }
+    }
+
+    let cart = safeParseCart();
+
+    function getTotalFromCart() {
+      return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    }
+
+    let total = getTotalFromCart();
+
+    const cartCountElement = document.getElementById("cart-count");
+    const addToCartButtons = document.querySelectorAll(".add-to-cart-btn");
+
+    function getTotalQuantity() {
+      return cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    function saveCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+      localStorage.setItem("total", String(getTotalFromCart()));
+    }
+
+    function updateCartCount() {
+      if (cartCountElement) {
+        cartCountElement.textContent = getTotalQuantity();
+      }
+    }
+
+    // page load pe count set karo
+    updateCartCount();
+
+    // sabhi "Add to Cart" buttons par event lagaao
+    addToCartButtons.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const card = e.currentTarget.closest(".card");
+        if (!card) return;
+
+        const nameEl = card.querySelector("h3");
+        const priceEl = card.querySelector(".price");
+
+        if (!nameEl || !priceEl) {
+          console.error("Product card missing name or price element");
+          return;
+        }
+
+        const itemName = nameEl.textContent.trim();
+        const rawPrice = priceEl.textContent.replace("₹", "").trim();
+        const itemPrice = Number(rawPrice);
+
+        if (!itemName || Number.isNaN(itemPrice)) {
+          console.error("Invalid product data", { itemName, rawPrice });
+          alert("Kuch galat ho gaya, please page reload karein.");
+          return;
+        }
+
+        // check karo item already cart me hai?
+        const existing = cart.find((item) => item.name === itemName);
+
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ name: itemName, price: itemPrice, quantity: 1 });
+        }
+
+        saveCart();
+        updateCartCount();
+
+        // chhota visual feedback
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Added!";
+        btn.style.background = "#1bb56d";
+
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = originalText;
+          btn.style.background = "#ff6b4a";
+        }, 900);
+      });
+    });
+
+    // ===== SEARCH FILTER =====
+    const searchInput = document.querySelector(".search input");
+    const searchBtn = document.querySelector(".search-btn");
+    const cards = document.querySelectorAll(".card");
+
+    function searchItems() {
+      const term = searchInput.value.toLowerCase().trim();
+      cards.forEach((card) => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        card.style.display = name.includes(term) ? "block" : "none";
+      });
+    }
+
+    if (searchInput && searchBtn) {
+      searchInput.addEventListener("input", searchItems);
+      searchBtn.addEventListener("click", searchItems);
+    }
+
+    // ===== PLACE ORDER FUNCTION =====
+    function placeOrder() {
+      const savedCart = JSON.parse(localStorage.getItem("cart")) || [];
+      if (savedCart.length === 0) {
+        alert("Your cart is empty! Please add at least one item.");
+        return;
+      }
+      window.location.href = "order.html";
+    }
+
+    // Floating cart click => go to order page
+    const floatingCart = document.getElementById("floating-cart");
+    if (floatingCart) {
+      floatingCart.addEventListener("click", placeOrder);
+    }
+
+    // Hero "Order Now" button
+    const heroOrderBtn = document.getElementById("heroOrderBtn");
+    if (heroOrderBtn) {
+      heroOrderBtn.addEventListener("click", () => {
+        placeOrder();
+      });
+    }
+
+    // Make placeOrder available globally (for inline onclick)
+    window.placeOrder = placeOrder;
+  </script>
+</body>
+</html>

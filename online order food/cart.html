@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Cart - Online Food</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    a.back-link {
+      text-decoration: none;
+      color: #ff6b4a;
+      font-size: 14px;
+    }
+
+    .cart-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    #cart-items {
+      list-style: none;
+      margin-top: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    #cart-items li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+
+    #cart-items li span.name {
+      max-width: 200px;
+    }
+
+    #cart-items li span.qty {
+      margin: 0 10px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .empty-msg {
+      font-size: 14px;
+      color: #777;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .cart-total {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .btn-row {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    button {
+      padding: 8px 12px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #clear-cart-btn {
+      background: #ddd;
+      color: #333;
+    }
+
+    #checkout-btn {
+      background: #ff6b4a;
+      color: #fff;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Your Cart</h1>
+    <a href="menu.html" class="back-link">← Back to Menu</a>
+  </header>
+
+  <div class="cart-box">
+    <p id="empty-msg" class="empty-msg">
+      Cart is empty. Go back to menu and add some food. 😋
+    </p>
+
+    <ul id="cart-items"></ul>
+
+    <div class="cart-total">
+      <span>Total:</span>
+      <span>₹<span id="cart-total">0</span></span>
+    </div>
+
+    <div class="btn-row">
+      <button id="clear-cart-btn">Clear Cart</button>
+      <button id="checkout-btn">Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    // yahi safeParseCart function dubara use karenge
+    function safeParseCart() {
+      try {
+        const data = JSON.parse(localStorage.getItem("cart"));
+        if (!Array.isArray(data)) return [];
+        return data.map((item) => ({
+          name: item.name,
+          price: Number(item.price) || 0,
+          quantity: item.quantity ? Number(item.quantity) || 1 : 1,
+        }));
+      } catch (e) {
+        console.error("Error parsing cart from localStorage:", e);
+        return [];
+      }
+    }
+
+    let cart = safeParseCart();
+
+    const cartItemsElement = document.getElementById("cart-items");
+    const cartTotalElement = document.getElementById("cart-total");
+    const emptyMsgElement = document.getElementById("empty-msg");
+    const clearCartBtn = document.getElementById("clear-cart-btn");
+    const checkoutBtn = document.getElementById("checkout-btn");
+
+    function getTotalFromCart() {
+      return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    }
+
+    function saveCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+      localStorage.setItem("total", String(getTotalFromCart()));
+    }
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartItemsElement.innerHTML = "";
+        cartTotalElement.textContent = "0";
+        emptyMsgElement.style.display = "block";
+        return;
+      }
+
+      emptyMsgElement.style.display = "none";
+
+      cartItemsElement.innerHTML = cart
+        .map(
+          (item) => `
+        <li>
+          <span class="name">${item.name}</span>
+          <span class="qty">x ${item.quantity}</span>
+          <span>₹${item.price * item.quantity}</span>
+        </li>
+      `
+        )
+        .join("");
+
+      cartTotalElement.textContent = getTotalFromCart();
+    }
+
+    // page load pe render
+    renderCart();
+
+    clearCartBtn.addEventListener("click", () => {
+      if (!confirm("Clear entire cart?")) return;
+      cart = [];
+      saveCart();
+      renderCart();
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Cart is empty!");
+        return;
+      }
+      alert("Checkout successful! (yahan tum form/bill page open kar sakte ho)");
+      // Example: window.location.href = "bill.html";
+    });
+  </script>
+</body>
+</html>

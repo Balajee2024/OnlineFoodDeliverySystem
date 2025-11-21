@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Bill - Food Time</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #ff4b2b;
+      --primary-dark: #d43a1f;
+      --bg: #fff8f4;
+      --card-bg: #ffffff;
+      --muted: #666;
+      --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.1);
+      --radius-lg: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffddcf, #fffdf9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffffbb;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+    }
+
+    header a {
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    header a:hover {
+      text-decoration: underline;
+    }
+
+    .bill-section {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 16px;
+    }
+
+    .bill-container {
+      max-width: 520px;
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 24px 22px 26px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bill-container::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 155, 115, 0.15), transparent 55%);
+      pointer-events: none;
+    }
+
+    .bill-header-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .bill-header-title h2 {
+      font-size: 1.3rem;
+    }
+
+    .badge-paid {
+      background: #e6ffe9;
+      color: #179f4b;
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .muted {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    #bill-items {
+      list-style: none;
+      margin-bottom: 12px;
+      border-top: 1px dashed #f1cbbb;
+      border-bottom: 1px dashed #f1cbbb;
+      padding: 8px 0;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    #bill-items li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 0.9rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .total-row span:last-child {
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    .customer-details {
+      background: #fffaf6;
+      border-radius: 16px;
+      padding: 12px 12px 10px;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+
+    .customer-details strong {
+      color: #444;
+    }
+
+    .bill-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), #ff7b3a);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 22px rgba(255, 75, 43, 0.35);
+      transition: 0.25s;
+      text-align: center;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn-ghost {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid #ffcbb3;
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.25s;
+      text-align: center;
+    }
+
+    .btn-ghost:hover {
+      background: #ffe7df;
+    }
+
+    .thanks {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Your Bill</h1>
+    <a href="first.html">← Back to Home</a>
+  </header>
+
+  <section class="bill-section">
+    <div class="bill-container">
+      <div class="bill-header-title">
+        <h2>Order Summary</h2>
+        <span class="badge-paid">Cash on Delivery</span>
+      </div>
+      <p class="muted">Here is the summary of your recent order.</p>
+
+      <ul id="bill-items"></ul>
+
+      <div class="total-row">
+        <span>Total Amount</span>
+        <span>₹<span id="bill-total">0</span></span>
+      </div>
+
+      <div class="customer-details" id="bill-location">
+        <!-- Filled by JS -->
+      </div>
+
+      <div class="bill-actions">
+        <button class="btn-primary" id="order-again-btn">Order More Food</button>
+        <button class="btn-ghost" id="clear-cart-btn">Clear Cart</button>
+      </div>
+
+      <p class="thanks">Thank you for ordering with <strong>Food Time</strong>! We hope you enjoy your meal. 🍽️</p>
+    </div>
+  </section>
+
+  <script>
+    const items = JSON.parse(localStorage.getItem("cart")) || [];
+    const total = localStorage.getItem("total") || 0;
+
+    const name = localStorage.getItem("customerName") || "Not Provided";
+    const address = localStorage.getItem("customerAddress") || "Not Provided";
+    const phone = localStorage.getItem("customerPhone") || "Not Provided";
+
+    const itemsList = document.getElementById("bill-items");
+    const totalSpan = document.getElementById("bill-total");
+    const locationBox = document.getElementById("bill-location");
+
+    if (items.length === 0) {
+      itemsList.innerHTML = `<li style="width:100%;text-align:center;color:#999;">No items found. Please place an order first.</li>`;
+    } else {
+      itemsList.innerHTML = items
+        .map((i) => `<li><span>${i.name}</span><span>₹${i.price}</span></li>`)
+        .join("");
+    }
+
+    totalSpan.textContent = total;
+
+    locationBox.innerHTML = `
+      <strong>Customer Details</strong><br>
+      <strong>Name:</strong> ${name}<br>
+      <strong>Address:</strong> ${address}<br>
+      <strong>Phone:</strong> ${phone}
+    `;
+
+    document.getElementById("order-again-btn").addEventListener("click", () => {
+      window.location.href = "first.html";
+    });
+
+    document.getElementById("clear-cart-btn").addEventListener("click", () => {
+      localStorage.removeItem("cart");
+      localStorage.removeItem("total");
+      alert("Cart cleared. You can start a fresh order now.");
+      window.location.href = "first.html";
+    });
+  </script>
+</body>
+</html>
